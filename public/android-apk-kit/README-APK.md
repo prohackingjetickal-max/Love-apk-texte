@@ -15,7 +15,7 @@ Deux solutions s'offrent à vous immédiatement :
 3. Téléchargez l'artefact `lovelink-android-apk` depuis l'onglet **Actions** de GitHub et placez le fichier dans `public/lovelink.apk` pour le partager directement depuis l'application.
 
 ## Option 3 : Compiler le fichier `public/lovelink.apk` en local (Capacitor)
-1. Téléchargez le projet complet sur un poste équipé de **Node.js**, **JDK 17+** et **Android Studio / Android SDK**.
+1. Téléchargez le projet complet sur un poste équipé de **Node.js 20+**, **JDK 21** et **Android Studio / Android SDK**.
 2. Lancez directement le script fourni (qui configure aussi les permissions Android automatiquement) :
    ```bash
    bash public/android-apk-kit/build-apk.sh
