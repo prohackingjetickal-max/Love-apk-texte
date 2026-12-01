@@ -1,0 +1,749 @@
+{
+  "entities": {
+    "UserPrivateAccount": {
+      "title": "UserPrivateAccount",
+      "description": "Private PII account record isolated per user.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 200
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "photoURL": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "displayName", "photoURL", "createdAt", "updatedAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Partner-visible profile storing nickname, couple room link, and real-time mood.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "firstName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "avatarColor": {
+          "type": "string",
+          "pattern": "^#[0-9A-Fa-f]{6}$",
+          "maxLength": 7
+        },
+        "coupleRoomId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "mood": {
+          "type": "string",
+          "enum": ["amoureux", "joyeux", "nostalgique", "taquin", "fatigue", "calin"]
+        },
+        "moodNote": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "moodUpdatedAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "firstName",
+        "avatarColor",
+        "coupleRoomId",
+        "mood",
+        "moodNote",
+        "moodUpdatedAt",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InviteCode": {
+      "title": "InviteCode",
+      "description": "6-character pairing code linking to a waiting couple room.",
+      "type": "object",
+      "properties": {
+        "code": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{6}$",
+          "maxLength": 6
+        },
+        "coupleRoomId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "creatorId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "creatorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "claimed": {
+          "type": "boolean"
+        },
+        "claimedBy": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "code",
+        "coupleRoomId",
+        "creatorId",
+        "creatorName",
+        "claimed",
+        "claimedBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CoupleRoom": {
+      "title": "CoupleRoom",
+      "description": "Shared couple room connecting user1Id and user2Id.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "inviteCode": {
+          "type": "string",
+          "pattern": "^[A-Z0-9]{6}$",
+          "maxLength": 6
+        },
+        "user1Id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "user1Name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "user2Id": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "user2Name": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "anniversaryDate": {
+          "type": "string",
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$",
+          "maxLength": 10
+        },
+        "status": {
+          "type": "string",
+          "enum": ["waiting", "paired"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "inviteCode",
+        "user1Id",
+        "user1Name",
+        "user2Id",
+        "user2Name",
+        "anniversaryDate",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuizState": {
+      "title": "QuizState",
+      "description": "Real-time synchronous quiz session state for the couple.",
+      "type": "object",
+      "properties": {
+        "questionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64
+        },
+        "questionText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "category": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "subjectRole": {
+          "type": "string",
+          "enum": ["user1", "user2", "couple"]
+        },
+        "options": {
+          "type": "array",
+          "description": "2 to 4 answer choices."
+        },
+        "user1Answer": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "user2Answer": {
+          "type": "string",
+          "maxLength": 200
+        },
+        "user1Score": {
+          "type": "integer"
+        },
+        "user2Score": {
+          "type": "integer"
+        },
+        "roundNumber": {
+          "type": "integer"
+        },
+        "roundScored": {
+          "type": "boolean"
+        },
+        "updatedBy": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "questionId",
+        "questionText",
+        "category",
+        "subjectRole",
+        "options",
+        "user1Answer",
+        "user2Answer",
+        "user1Score",
+        "user2Score",
+        "roundNumber",
+        "roundScored",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "BoardState": {
+      "title": "BoardState",
+      "description": "30-tile romantic board game state synchronized in real time.",
+      "type": "object",
+      "properties": {
+        "user1Pos": {
+          "type": "integer"
+        },
+        "user2Pos": {
+          "type": "integer"
+        },
+        "currentTurnUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "lastDice": {
+          "type": "integer"
+        },
+        "lastRollByUid": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "activeTileIndex": {
+          "type": "integer"
+        },
+        "activePrompt": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "activePromptType": {
+          "type": "string",
+          "enum": ["depart", "gage", "defi", "question", "bonus", "arrivee"]
+        },
+        "roundCount": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "user1Pos",
+        "user2Pos",
+        "currentTurnUid",
+        "lastDice",
+        "lastRollByUid",
+        "activeTileIndex",
+        "activePrompt",
+        "activePromptType",
+        "roundCount",
+        "updatedAt"
+      ]
+    },
+    "SecretChallenge": {
+      "title": "SecretChallenge",
+      "description": "Secret Action or Verite challenge sent from one partner to the other.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "senderUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "recipientUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "type": {
+          "type": "string",
+          "enum": ["action", "verite"]
+        },
+        "intensity": {
+          "type": "string",
+          "enum": ["doux", "pimente", "profond"]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 400
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "revealed", "completed"]
+        },
+        "proofText": {
+          "type": "string",
+          "maxLength": 800
+        },
+        "proofImageData": {
+          "type": "string",
+          "maxLength": 350000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "senderUid",
+        "recipientUid",
+        "type",
+        "intensity",
+        "prompt",
+        "status",
+        "proofText",
+        "proofImageData",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "HugAttention": {
+      "title": "HugAttention",
+      "description": "Real-time hug, kiss, or heartbeat sent between partners.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "senderUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "recipientUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["calin", "bisou", "pensee", "battement"]
+        },
+        "message": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "senderUid",
+        "senderName",
+        "recipientUid",
+        "kind",
+        "message",
+        "createdAt"
+      ]
+    },
+    "ChatMessage": {
+      "title": "ChatMessage",
+      "description": "Real-time couple discussion message with optional lossless chunked image.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "senderUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "recipientUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "text": {
+          "type": "string",
+          "maxLength": 1500
+        },
+        "mediaId": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "mediaName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "mediaMime": {
+          "type": "string",
+          "maxLength": 60
+        },
+        "mediaThumb": {
+          "type": "string",
+          "maxLength": 200000
+        },
+        "mediaWidth": {
+          "type": "integer"
+        },
+        "mediaHeight": {
+          "type": "integer"
+        },
+        "mediaChunkCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "senderUid",
+        "senderName",
+        "recipientUid",
+        "text",
+        "mediaId",
+        "mediaName",
+        "mediaMime",
+        "mediaThumb",
+        "mediaWidth",
+        "mediaHeight",
+        "mediaChunkCount",
+        "createdAt"
+      ]
+    },
+    "MediaChunk": {
+      "title": "MediaChunk",
+      "description": "Original-quality chunk of an image shared in discussion.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 80
+        },
+        "mediaId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "chunkIndex": {
+          "type": "integer"
+        },
+        "senderUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "data": {
+          "type": "string",
+          "maxLength": 420000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "mediaId", "chunkIndex", "senderUid", "data", "createdAt"]
+    },
+    "CallSession": {
+      "title": "CallSession",
+      "description": "WebRTC audio/video call signaling session.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "callerUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "callerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "calleeUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "callType": {
+          "type": "string",
+          "enum": ["audio", "video"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["ringing", "active", "ended", "declined"]
+        },
+        "offerSdp": {
+          "type": "string",
+          "maxLength": 30000
+        },
+        "answerSdp": {
+          "type": "string",
+          "maxLength": 30000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "callerUid",
+        "callerName",
+        "calleeUid",
+        "callType",
+        "status",
+        "offerSdp",
+        "answerSdp",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CallIceCandidate": {
+      "title": "CallIceCandidate",
+      "description": "WebRTC ICE candidate for call negotiation.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "senderUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "recipientUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "candidateJson": {
+          "type": "string",
+          "maxLength": 4000
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "senderUid", "recipientUid", "candidateJson", "createdAt"]
+    },
+    "CallReaction": {
+      "title": "CallReaction",
+      "description": "Live emoji reaction sent during an active call.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 64
+        },
+        "senderUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "recipientUid": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "maxLength": 128
+        },
+        "senderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "emoji": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["id", "senderUid", "recipientUid", "senderName", "emoji", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/account": {
+      "schema": { "$ref": "#/entities/UserPrivateAccount" },
+      "description": "Strictly private user account PII."
+    },
+    "/userProfiles/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Partner-visible user profile and real-time mood."
+    },
+    "/inviteCodes/{code}": {
+      "schema": { "$ref": "#/entities/InviteCode" },
+      "description": "Unique 6-character invite code lookup for couple pairing."
+    },
+    "/couples/{coupleRoomId}": {
+      "schema": { "$ref": "#/entities/CoupleRoom" },
+      "description": "Shared couple room."
+    },
+    "/couples/{coupleRoomId}/quizState/current": {
+      "schema": { "$ref": "#/entities/QuizState" },
+      "description": "Real-time synchronous quiz round state."
+    },
+    "/couples/{coupleRoomId}/boardState/current": {
+      "schema": { "$ref": "#/entities/BoardState" },
+      "description": "30-tile board game state."
+    },
+    "/couples/{coupleRoomId}/challenges/{challengeId}": {
+      "schema": { "$ref": "#/entities/SecretChallenge" },
+      "description": "Secret Action or Verite challenges between the couple."
+    },
+    "/couples/{coupleRoomId}/attentions/{attentionId}": {
+      "schema": { "$ref": "#/entities/HugAttention" },
+      "description": "Real-time hugs, kisses, and gentle attentions."
+    },
+    "/couples/{coupleRoomId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/ChatMessage" },
+      "description": "Real-time couple discussion messages and lossless media metadata."
+    },
+    "/couples/{coupleRoomId}/mediaChunks/{chunkId}": {
+      "schema": { "$ref": "#/entities/MediaChunk" },
+      "description": "Full-resolution lossless image chunks for discussion media."
+    },
+    "/couples/{coupleRoomId}/calls/{callId}": {
+      "schema": { "$ref": "#/entities/CallSession" },
+      "description": "Real-time WebRTC audio/video call signaling sessions."
+    },
+    "/couples/{coupleRoomId}/calls/{callId}/candidates/{candidateId}": {
+      "schema": { "$ref": "#/entities/CallIceCandidate" },
+      "description": "WebRTC ICE candidates for call connection."
+    },
+    "/couples/{coupleRoomId}/calls/{callId}/reactions/{reactionId}": {
+      "schema": { "$ref": "#/entities/CallReaction" },
+      "description": "Live emojis exchanged during calls."
+    }
+  }
+}

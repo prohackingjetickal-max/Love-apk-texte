@@ -1,0 +1,6 @@
+{
+  "name": "LoveLink",
+  "description": "Application de jeu d'amour multijoueur en temps réel pour les couples à distance.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
